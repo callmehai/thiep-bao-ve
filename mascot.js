@@ -22,7 +22,6 @@
     click: [
       () => left() ? `Còn ${left()} nữa thôi!` : 'Hôm nay là ngày đó rồi!',
       'Sau 16:20 mình chụp ảnh cùng nhau nha!',
-      'Không có thợ chụp đâu, thợ chụp chính là bạn đó!',
       'Nhớ sạc đầy pin điện thoại để chụp ảnh nha!',
       'Hải hồi hộp lắm đó, nhớ cổ vũ nha',
       'Mình là Thư, linh vật của thiệp nè!',
