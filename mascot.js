@@ -15,13 +15,15 @@
   const LINES = {
     intro: [to ? `${to} ơi, bấm vào thư đi nè!` : 'Bấm vào thư đi nè!', 'Có thư cho bạn đó, mở ra xem đi!'],
     opened: [to ? `Yay! Gửi ${to} nè!` : 'Yay! Thư tới rồi nè!', 'Tèn ten! Thiệp mời đây ạ!'],
-    card: ['Nhớ đến trước 15 phút nha!', 'Phòng AL-L401 đó, đừng đi lạc nhaa'],
+    card: ['Nhớ đến trước 15 phút nha!', 'Phòng AL-L401 đó, đừng đi lạc nhaa', 'Mang điện thoại đầy pin để chụp ảnh nha!'],
     count: [() => left() ? `Còn ${left()} nữa thôi!` : 'Tới giờ rồi, chạy lẹ!'],
     album: ['Ảnh xinh chưa nè?', 'Bấm vào ảnh để xem to nha'],
     thanks: ['Cảm ơn bạn nhiều lắm!', 'Hẹn gặp bạn hôm đó nha!'],
     click: [
       () => left() ? `Còn ${left()} nữa thôi!` : 'Hôm nay là ngày đó rồi!',
       'Sau 16:20 mình chụp ảnh cùng nhau nha!',
+      'Không có thợ chụp đâu, thợ chụp chính là bạn đó!',
+      'Nhớ sạc đầy pin điện thoại để chụp ảnh nha!',
       'Hải hồi hộp lắm đó, nhớ cổ vũ nha',
       'Mình là Thư, linh vật của thiệp nè!',
       'Bấm "Thêm vào lịch" cho khỏi quên nha',
