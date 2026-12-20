@@ -60,6 +60,12 @@ button{font:inherit}
 .petal{position:absolute;top:-30px;width:11px;height:15px;border-radius:12px 0 12px 0;opacity:.75;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 
+/* ---------- Con trỏ bút lông + vệt hoa ---------- */
+:root{--cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M29.5 2.5C20 3.5 12 9.5 8 19l-1.6 5.2 4.6-2.6C20 18.5 26.5 11.5 29.5 2.5z' fill='none' stroke='%23FBF8F1' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M7.6 22.6 3 29' fill='none' stroke='%23FBF8F1' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M29.5 2.5C20 3.5 12 9.5 8 19l-1.6 5.2 4.6-2.6C20 18.5 26.5 11.5 29.5 2.5z' fill='%23FBF8F1' stroke='%231E2B3F' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M25 7 10.5 21.5' fill='none' stroke='%231E2B3F' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M7.6 22.6 3 29' fill='none' stroke='%231E2B3F' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 3 29,auto;--cur-hand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M29.5 2.5C20 3.5 12 9.5 8 19l-1.6 5.2 4.6-2.6C20 18.5 26.5 11.5 29.5 2.5z' fill='none' stroke='%23FBF8F1' stroke-width='3.6' stroke-linejoin='round'/%3E%3Cpath d='M7.6 22.6 3 29' fill='none' stroke='%23FBF8F1' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M29.5 2.5C20 3.5 12 9.5 8 19l-1.6 5.2 4.6-2.6C20 18.5 26.5 11.5 29.5 2.5z' fill='%23B3261E' stroke='%231E2B3F' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M25 7 10.5 21.5' fill='none' stroke='%231E2B3F' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M7.6 22.6 3 29' fill='none' stroke='%231E2B3F' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 3 29,pointer}
+@media (pointer:fine){html,body{cursor:var(--cur)}a,button,.envelope,.polaroid,#lightbox{cursor:var(--cur-hand)!important}}
+.trail{position:fixed;z-index:80;width:7px;height:9px;border-radius:8px 0 8px 0;pointer-events:none;animation:trail .9s ease-out forwards}
+@keyframes trail{to{opacity:0;transform:translate(var(--tx),26px) rotate(var(--tr)) scale(.4)}}
+
 /* ---------- Nội dung ---------- */
 main{opacity:0;transition:opacity .8s ease}
 main.show{opacity:1}
@@ -333,6 +339,26 @@ function drizzle() {
 drizzle();
 document.addEventListener('visibilitychange', drizzle);
 reduce.addEventListener('change', drizzle);
+
+// Vệt cánh hoa theo con trỏ (chỉ máy tính có chuột)
+if (matchMedia('(pointer: fine)').matches) {
+  let last = 0;
+  addEventListener('pointermove', e => {
+    if (reduce.matches || e.pointerType !== 'mouse') return;
+    const now = performance.now();
+    if (now - last < 45 || document.querySelectorAll('.trail').length > 18) return;
+    last = now;
+    const t = document.createElement('span');
+    t.className = 'trail';
+    t.style.left = (e.clientX - 2) + 'px';
+    t.style.top = (e.clientY + 2) + 'px';
+    t.style.background = petalColors[(Math.random() * petalColors.length) | 0];
+    t.style.setProperty('--tx', (Math.random() * 24 - 12) + 'px');
+    t.style.setProperty('--tr', (Math.random() * 240 - 120) + 'deg');
+    t.addEventListener('animationend', () => t.remove());
+    document.body.appendChild(t);
+  }, { passive: true });
+}
 
 // Hiện dần khi cuộn
 function startReveal() {
