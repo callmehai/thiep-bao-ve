@@ -35,7 +35,7 @@ button{font:inherit}
 #intro.gone{opacity:0;visibility:hidden}
 #intro>div:first-child{transition:opacity .5s}
 #intro.opening>div:first-child{opacity:0}
-.to-line{font-size:clamp(34px,8vw,54px);text-align:center;line-height:1.2}
+.to-line{text-wrap:balance;font-size:clamp(34px,8vw,54px);text-align:center;line-height:1.2}
 .to-sub{font-size:14px;letter-spacing:.3em;opacity:.7;text-align:center;margin-top:6px}
 .envelope{position:relative;width:min(520px,86vw);aspect-ratio:3/2;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;animation:float 3.2s ease-in-out infinite}
 .envelope:focus-visible{outline:2px solid var(--paper);outline-offset:10px;border-radius:6px}
@@ -44,12 +44,11 @@ button{font:inherit}
 .letter{position:absolute;left:6%;right:6%;top:6%;height:88%;background:var(--paper-2);border-radius:4px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);transition:transform 1s cubic-bezier(.2,.8,.2,1) .9s}
 .letter .serif{font-size:clamp(20px,4.6vw,30px)}
 .letter .mini{font-size:11px;letter-spacing:.25em;color:var(--brown)}
-.env-front{position:absolute;inset:0;z-index:3;background:var(--paper);border-radius:6px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-.env-front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.05) 50%,transparent 50%),linear-gradient(to top left,rgba(0,0,0,.05) 50%,transparent 50%)}
+.env-front{position:absolute;inset:0;z-index:3;pointer-events:none}
+.env-front svg,.flap svg{display:block;width:100%;height:100%}
 .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:top;transition:transform .7s ease .25s,z-index 0s linear .6s}
-.flap::before{content:"";position:absolute;inset:0;background:#E9E0CE;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.1))}
 .seal{position:absolute;left:50%;top:56%;z-index:5;width:clamp(64px,16vw,88px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#d2443a,var(--red) 55%,#8c1c16);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 5px rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:#F6D9D2;font-family:var(--serif);font-size:clamp(18px,4.4vw,24px);transition:opacity .35s,transform .35s}
-.envelope.open{animation:none}
+.envelope.open{animation-play-state:paused}
 .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
 .envelope.open .flap{transform:rotateX(180deg);z-index:1}
 .envelope.open .letter{transform:translateY(-58%)}
@@ -58,7 +57,7 @@ button{font:inherit}
 
 /* ---------- Hoa rơi ---------- */
 #petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:12px 0 12px 0;opacity:.85;animation:fall linear forwards}
+.petal{position:absolute;top:-30px;width:11px;height:15px;border-radius:12px 0 12px 0;opacity:.75;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 
 /* ---------- Nội dung ---------- */
@@ -77,7 +76,8 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,11vw,104px);lin
 .date .mid{display:flex;flex-direction:column;align-items:center;padding:0 clamp(14px,4vw,40px)}
 .date .mid small{font-size:clamp(12px,2vw,20px);font-weight:500;letter-spacing:.18em}
 .date .day{font-family:var(--serif);font-weight:700;font-size:clamp(76px,15vw,124px);line-height:1.15;color:var(--red)}
-.place{text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(18px,3vw,26px);font-weight:600;text-align:center}
+.place svg{vertical-align:-5px;margin-right:8px}
+.place{text-wrap:balance;font-size:clamp(18px,3vw,26px);font-weight:600;text-align:center}
 .notes{border-top:1px dashed #9A8B70;margin-top:30px;padding-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;color:var(--ink-2);font-size:clamp(15px,2.2vw,20px);line-height:1.5}
 .notes div{display:flex;gap:10px;align-items:flex-start;justify-content:center}
 .notes svg{flex-shrink:0;margin-top:3px}
@@ -102,7 +102,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,11vw,104px);lin
 .count h2,.album h2,.thanks h2{font-family:var(--serif);font-size:clamp(32px,6vw,52px);margin:10px 0 0;line-height:1.2}
 .timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);max-width:640px;margin:36px auto 0}
 .unit{border:1px solid rgba(239,232,218,.3);border-radius:10px;padding:18px 6px 14px}
-.unit .serif{display:block;font-size:clamp(34px,8vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.unit .serif{display:block;font-size:clamp(34px,8vw,64px);line-height:1;margin-bottom:12px;font-variant-numeric:lining-nums tabular-nums;font-variant-numeric:tabular-nums}
 .unit span{font-size:13px;letter-spacing:.14em;opacity:.8}
 .count-done{font-size:20px;margin-top:28px}
 
@@ -155,8 +155,8 @@ footer{background:#16202f;color:rgba(239,232,218,.6);text-align:center;font-size
   <button class="envelope" id="envelope" aria-label="Mở thư">
     <span class="env-back"></span>
     <span class="letter"><span class="mini">THIỆP MỜI</span><span class="serif">Bảo vệ đồ án</span><span class="mini">23 · 12 · 2026</span></span>
-    <span class="env-front"></span>
-    <span class="flap"></span>
+    <span class="env-front"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q0 0 4 0L150 112 296 0Q300 0 300 4V196Q300 200 296 200H4Q0 200 0 196Z" fill="#E6DECF"/><path d="M0 200 150 104 300 200Z" fill="#DAD2C3"/></svg></span>
+    <span class="flap"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q0 0 4 0H296Q300 0 300 4L150 120Z" fill="#ECE4D4" stroke="#D9CFBC" stroke-width="1"/></svg></span>
     <span class="seal">VH</span>
   </button>
   <div class="hint" id="hint">
@@ -183,8 +183,7 @@ footer{background:#16202f;color:rgba(239,232,218,.6);text-align:center;font-size
       </div>
 
       <div class="place reveal" style="--d:.75s">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <span>Phòng AL-L401 · Trường Đại học FPT</span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Phòng AL-L401 · Trường Đại học FPT
       </div>
 
       <div class="notes reveal" style="--d:.9s">
@@ -301,28 +300,39 @@ function openLetter() {
     main.classList.add('show');
     startReveal();
     setTimeout(() => document.getElementById('stamp').classList.add('in'), reduce.matches ? 0 : 1300);
-    petals(36);
+    petals(24);
   }, wait);
 }
 env.addEventListener('click', openLetter);
 
-// Hoa rơi
-function petals(n) {
+// Hoa rơi: một đợt khi mở thư, sau đó rơi nhẹ suốt
+const petalBox = document.getElementById('petals'), petalColors = ['#B3261E', '#E8A39B', '#EFE8DA', '#D9B76A'];
+function petals(n, spread = 1.8) {
   if (reduce.matches) return;
-  const box = document.getElementById('petals'), colors = ['#B3261E', '#E8A39B', '#EFE8DA', '#D9B76A'];
   for (let i = 0; i < n; i++) {
+    if (petalBox.childElementCount > 40) return;
     const p = document.createElement('span');
     p.className = 'petal';
     p.style.left = Math.random() * 100 + 'vw';
-    p.style.background = colors[i % colors.length];
+    p.style.background = petalColors[(Math.random() * petalColors.length) | 0];
     p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
     p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-    p.style.animationDuration = (3.5 + Math.random() * 3) + 's';
-    p.style.animationDelay = (Math.random() * 1.8) + 's';
+    p.style.animationDuration = (7 + Math.random() * 5) + 's';
+    p.style.animationDelay = (Math.random() * spread) + 's';
     p.addEventListener('animationend', () => p.remove());
-    box.appendChild(p);
+    petalBox.appendChild(p);
   }
 }
+let petalTimer = null;
+function drizzle() {
+  clearInterval(petalTimer); petalTimer = null;
+  if (reduce.matches || document.hidden) return;
+  petals(3, 0);
+  petalTimer = setInterval(() => petals(1, 0), 900);
+}
+drizzle();
+document.addEventListener('visibilitychange', drizzle);
+reduce.addEventListener('change', drizzle);
 
 // Hiện dần khi cuộn
 function startReveal() {
