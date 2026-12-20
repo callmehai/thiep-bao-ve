@@ -68,7 +68,7 @@ section{padding:72px 22px}
 .wrap{max-width:980px;margin:0 auto}
 .card{background:var(--paper);color:var(--ink);min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
 .card .wrap{width:100%}
-.greet{font-size:clamp(36px,7vw,60px);color:var(--red);line-height:1.15}
+.greet{text-wrap:balance;font-size:clamp(36px,7vw,60px);color:var(--red);line-height:1.15}
 .greet-sub{font-size:clamp(17px,2.4vw,22px);color:var(--ink-2);margin-top:4px}
 h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,11vw,104px);line-height:1.18;margin:18px 0 6px;letter-spacing:-.01em}
 .by{font-size:clamp(28px,5vw,40px);color:var(--ink-2)}
@@ -78,9 +78,10 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,11vw,104px);lin
 .date .mid small{font-size:clamp(12px,2vw,20px);font-weight:500;letter-spacing:.18em}
 .date .day{font-family:var(--serif);font-weight:700;font-size:clamp(76px,15vw,124px);line-height:1.15;color:var(--red)}
 .place{text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(18px,3vw,26px);font-weight:600;text-align:center}
-.notes{text-wrap:balance;border-top:1px dashed #9A8B70;margin-top:30px;padding-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;color:var(--ink-2);font-size:clamp(15px,2.2vw,20px);line-height:1.5}
+.notes{border-top:1px dashed #9A8B70;margin-top:30px;padding-top:22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;color:var(--ink-2);font-size:clamp(15px,2.2vw,20px);line-height:1.5}
 .notes div{display:flex;gap:10px;align-items:flex-start;justify-content:center}
 .notes svg{flex-shrink:0;margin-top:3px}
+.notes span{text-align:left;max-width:600px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:2px solid var(--ink);color:var(--ink);transition:background .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -130,6 +131,7 @@ footer{background:#16202f;color:rgba(239,232,218,.6);text-align:center;font-size
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
 
+@media (min-width:561px){.greet{padding-right:clamp(120px,20vw,210px)}}
 @media (max-width:560px){
   .stamp{top:22px;right:16px;width:96px}
   .card{align-items:flex-start;padding-top:140px}
